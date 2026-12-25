@@ -2,6 +2,10 @@
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>노래책</title>
 <style>body{max-width:900px;margin:auto;padding:5vw;background:#101822;color:#fff;font:17px/1.6 sans-serif}h1,b{color:#87ecda}article{border-bottom:1px solid #334359;padding:14px 0}input{padding:12px;width:90%}small{color:#b1cbd3}</style>
 <h1>노래책</h1><p>별풍선 정확히 10개 · !곡명 - 가수<br>목록 안내용 · 실시간 접수 상태는 방송에서 확인하세요</p><input type="search" aria-label="검색" placeholder="곡명 또는 가수 검색">
+<article><small>K-pop</small>　매직 카펫 라이드 - 자우림<br><b>!매직 카펫 라이드 - 자우림</b><button type=button>명령어 복사</button></article>
+<article><small>K-pop</small>　혜성 - 윤하<br><b>!혜성 - 윤하</b><button type=button>명령어 복사</button></article>
+<article><small>K-pop</small>　못 죽는 기사와 비단 요람 - LUCY<br><b>!못 죽는 기사와 비단 요람 - LUCY</b><button type=button>명령어 복사</button></article>
+<article><small>J-pop</small>　JANE DOE - 요네즈켄시<br><b>!JANE DOE - 요네즈켄시</b><button type=button>명령어 복사</button></article>
 <article><small>K-pop</small>　헤일로 - Miiro<br><b>!헤일로 - Miiro</b><button type=button>명령어 복사</button></article>
 <article><small>J-pop</small>　괴수의 꽃노래 - Vaundy<br><b>!괴수의 꽃노래 - Vaundy</b><button type=button>명령어 복사</button></article>
 <script>for(const b of document.querySelectorAll("button"))b.onclick=async()=>{const cmd=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(cmd);b.textContent="복사 완료"}catch{prompt("명령어 복사",cmd)}};document.querySelector("input").oninput=function(){for(const a of document.querySelectorAll("article"))a.hidden=!a.textContent.toLowerCase().includes(this.value.toLowerCase())}</script></html>
