@@ -1,20 +1,136 @@
 <!doctype html><!-- OnAir public songbook v1 -->
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>노래책</title>
-<style>body{max-width:900px;margin:auto;padding:5vw;background:#101822;color:#fff;font:17px/1.6 sans-serif}h1,b{color:#87ecda}article{border-bottom:1px solid #334359;padding:14px 0}input{padding:12px;width:90%}small{color:#b1cbd3}</style>
-<h1>노래책</h1><p>별풍선 또는 애드벌룬 한 번에 정확히 10개 · !곡명 - 가수<br>목록 안내용 · 실시간 접수 상태는 방송에서 확인하세요</p><input type="search" aria-label="검색" placeholder="곡명 또는 가수 검색">
-<article><small>K-pop</small>　상사화 - 안예은<br><b>!상사화 - 안예은</b><button type=button>명령어 복사</button></article>
-<article><small>J-pop</small>　플라스틱 러브 - 타케우치 마리야<br><b>!플라스틱 러브 - 타케우치 마리야</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　사랑이 잘 - 아이유<br><b>!사랑이 잘 - 아이유</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　Mama Lisa - 스월비<br><b>!Mama Lisa - 스월비</b><button type=button>명령어 복사</button></article>
-<article><small>J-pop</small>　바다의 유령 - 요네즈 켄시<br><b>!바다의 유령 - 요네즈 켄시</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　Blue - 볼빨간사춘기<br><b>!Blue - 볼빨간사춘기</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　TOMBOY  - 혁오<br><b>!TOMBOY  - 혁오</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　사랑하긴 했었나요 스쳐가는 인연이었나요 짧지않은 우리 함께했던 시간들이 자꾸 내 마음을 가둬두네 - 잔나비<br><b>!사랑하긴 했었나요 스쳐가는 인연이었나요 짧지않은 우리 함께했던 시간들이 자꾸 내 마음을 가둬두네 - 잔나비</b><button type=button>명령어 복사</button></article>
-<article><small>J-pop</small>　마리골드 - 아이묭<br><b>!마리골드 - 아이묭</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　매직 카펫 라이드 - 자우림<br><b>!매직 카펫 라이드 - 자우림</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　혜성 - 윤하<br><b>!혜성 - 윤하</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　못 죽는 기사와 비단 요람 - LUCY<br><b>!못 죽는 기사와 비단 요람 - LUCY</b><button type=button>명령어 복사</button></article>
-<article><small>J-pop</small>　JANE DOE - 요네즈켄시<br><b>!JANE DOE - 요네즈켄시</b><button type=button>명령어 복사</button></article>
-<article><small>K-pop</small>　헤일로 - Miiro<br><b>!헤일로 - Miiro</b><button type=button>명령어 복사</button></article>
-<article><small>J-pop</small>　괴수의 꽃노래 - Vaundy<br><b>!괴수의 꽃노래 - Vaundy</b><button type=button>명령어 복사</button></article>
-<script>for(const b of document.querySelectorAll("button"))b.onclick=async()=>{const cmd=b.previousElementSibling.textContent;try{await navigator.clipboard.writeText(cmd);b.textContent="복사 완료"}catch{prompt("명령어 복사",cmd)}};document.querySelector("input").oninput=function(){for(const a of document.querySelectorAll("article"))a.hidden=!a.textContent.toLowerCase().includes(this.value.toLowerCase())}</script></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노래책</title>
+<style>
+:root{color-scheme:dark;--mint:#82efda;--sub:#a9b6ca;--line:#2a3446}
+*{box-sizing:border-box}
+body{margin:0;color:#f5f8ff;background:#0c111b;font:16px/1.5 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:940px;margin:auto;padding:48px 26px 72px}
+header{position:relative;isolation:isolate;overflow:hidden;border:1px solid #304758;border-radius:22px;padding:28px 32px;background:linear-gradient(115deg,#182335,#153436)}
+header svg{position:absolute;right:-20px;top:0;height:100%;width:38%;color:var(--mint);opacity:.18;z-index:-1}
+.brand{letter-spacing:.18em;font-weight:800;font-size:12px;color:var(--mint)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.22;margin:9px 0 18px;letter-spacing:-.04em}
+p{margin:4px 0;color:#d5e0f0;font-size:15px}
+strong{color:var(--mint)}
+small{color:var(--sub);font-size:14px}
+button,select,input{font:inherit;color:inherit;border:1px solid #36425a;border-radius:12px;background:#171f30;padding:10px 14px;min-height:44px}
+button,select{cursor:pointer;font-size:15px;font-weight:650}
+button:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.tools,nav,.meta,article,.tags{display:flex;align-items:center;gap:10px}
+.tools{margin:24px 0 16px}
+input{width:100%;min-width:0;flex:1}
+input::placeholder{color:#99a9c1}
+nav{flex-wrap:wrap;gap:8px}
+nav button{background:transparent;border-radius:99px;padding:7px 15px;min-height:40px}
+nav span{font-size:.84em;opacity:.8;margin-left:6px;font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{color:#072a29;background:var(--mint);border-color:var(--mint)}
+.meta{justify-content:space-between;margin-top:24px;border-bottom:1px solid var(--line);padding:0 2px 10px}
+.meta label{display:flex;gap:7px;align-items:center;color:#c3cee0;font-size:14px;cursor:pointer}
+.meta input{accent-color:var(--mint);min-height:0;width:17px;height:17px}
+article{gap:16px;padding:17px 4px;border-bottom:1px solid var(--line)}
+article:hover{background:#121c2b}
+.num{color:#8394ad;font-size:13px;font-variant-numeric:tabular-nums;width:3ch}
+.track{min-width:0;flex:1}
+h2{margin:24px 0 0;color:var(--mint);font-size:18px}
+h3{font-size:18px;margin:0 0 3px;letter-spacing:-.02em}
+.artist{color:#bdc9db;font-size:15px}
+.tags{gap:16px}
+.genre{color:#bcb4ff;background:#272341;font-size:13px;border-radius:7px;padding:4px 9px}
+.genre[data-g="K-pop"]{background:#143634;color:#84ebd4}
+.genre[data-g="J-pop"]{background:#3a2637;color:#ffb8d6}
+.genre[data-g="기타"]{background:#273142;color:#cbd5e1}
+.copy,.excluded{width:118px;text-align:center;font-size:14px}
+.copy{color:var(--mint);background:#13292f;border-color:#285454;padding:8px}
+.excluded{color:#98a5ba}
+#empty{text-align:center;padding:48px 0}
+#empty button{margin-top:12px}
+@media(max-width:620px){
+main{padding:18px 14px 40px}header{padding:21px 18px;border-radius:16px}header svg{opacity:.09}
+.tools{margin:16px 0 12px;gap:8px}input,select{padding:10px}select{width:114px}
+nav{gap:6px}nav button{padding:6px 10px;font-size:14px}nav span,.num{display:none}
+article{padding:14px 2px;gap:8px;position:relative}h3{font-size:16px}.artist{font-size:14px}
+.tags{flex-direction:column;gap:6px;align-items:flex-end}.genre{font-size:12px;padding:2px 7px}
+.copy,.excluded{width:100px;font-size:13px}.copy{min-height:40px}
+}
+</style>
+</head>
+<body><main>
+<header>
+<svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M8 77v6 M24 69v22 M40 54v52 M56 64v32 M72 40v80 M88 15v130 M104 32v96 M120 60v40 M136 69v22 M152 47v66 M168 28v104 M184 44v72 M200 63v34 M216 75v10 M232 53v54 M248 34v92 M264 60v40 M280 71v18 M296 62v36 M312 74v12"/></svg>
+<div class="brand">ON AIR / SONGBOOK</div>
+<h1>노래책</h1>
+<p>별풍선 또는 애드벌룬을 한 번에 <strong>정확히 10개</strong> 보내 주세요.</p>
+<p>60초 안에 같은 아이디로 <strong>!곡명 - 가수</strong>를 채팅에 입력하세요.</p>
+<small>신청 접수 여부는 방송에서 확인하세요.</small>
+</header>
+<div class="tools">
+<input id="query" type="search" aria-label="곡명 또는 가수 검색" placeholder="곡명 또는 가수 검색">
+<select id="order" aria-label="정렬 기준">
+<option value="recent">최신순</option><option value="title">제목별</option>
+<option value="artist">가수별</option><option value="genre">카테고리별</option>
+</select>
+</div>
+<nav id="genres" aria-label="카테고리"></nav>
+<div class="meta"><strong id="count" role="status"></strong><label><input id="allowed" type="checkbox">신청 가능한 곡만</label></div>
+<section id="songs" aria-label="곡 목록"></section>
+<div id="empty" hidden><p>조건에 맞는 곡이 없습니다.</p><button id="reset">검색과 필터 초기화</button></div>
+<noscript>노래책을 보려면 JavaScript를 켜 주세요.</noscript>
+<div id="data" hidden>[["안예은","상사화","K-pop",true],["타케우치 마리야","플라스틱 러브","J-pop",true],["아이유","사랑이 잘","K-pop",true],["스월비","Mama Lisa","K-pop",true],["요네즈 켄시","바다의 유령","J-pop",true],["볼빨간사춘기","Blue","K-pop",true],["혁오","TOMBOY ","K-pop",true],["잔나비","사랑하긴 했었나요 스쳐가는 인연이었나요 짧지않은 우리 함께했던 시간들이 자꾸 내 마음을 가둬두네","K-pop",true],["아이묭","마리골드","J-pop",true],["자우림","매직 카펫 라이드","K-pop",true],["윤하","혜성","K-pop",true],["LUCY","못 죽는 기사와 비단 요람","K-pop",true],["요네즈켄시","JANE DOE","J-pop",true],["Miiro","헤일로","K-pop",true],["Vaundy","괴수의 꽃노래","J-pop",true]]</div>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const genres=['전체','K-pop','J-pop','Pop','기타']
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+const songs=JSON.parse(el('data').textContent).map(([artist,title,genre,allow])=>({artist,title,genre,allow,search:norm(title+' '+artist)}))
+const compare=new Intl.Collator('ko',{numeric:true,sensitivity:'base'}).compare
+const byTitle=(a,b)=>compare(a.title,b.title)||compare(a.artist,b.artist)
+const sorts={title:byTitle,artist:(a,b)=>compare(a.artist,b.artist)||byTitle(a,b),genre:(a,b)=>genres.indexOf(a.genre)-genres.indexOf(b.genre)||byTitle(a,b)}
+const node=(tag,text,cls='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
+let active='전체'
+for(const g of genres){
+ const btn=node('button',g)
+ btn.setAttribute('aria-label',g)
+ btn.append(node('span',g==='전체'?songs.length:songs.filter(s=>s.genre===g).length))
+ btn.onclick=()=>{active=g;render()}
+ el('genres').append(btn)
+}
+function render(){
+ const terms=el('query').value.trim().split(/\s+/).map(norm)
+ const order=el('order').value
+ const filtered=songs.filter(s=>(active==='전체'||s.genre===active)&&(!el('allowed').checked||s.allow)&&terms.every(q=>s.search.includes(q)))
+ if(sorts[order])filtered.sort(sorts[order])
+ for(const btn of el('genres').children)btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-label')===active))
+ el('count').textContent=active+' · '+filtered.length+'곡'
+ el('empty').hidden=filtered.length!==0
+ const list=document.createDocumentFragment()
+ let prev=''
+ filtered.forEach((s,i)=>{
+   if(order==='genre'&&prev!==s.genre){prev=s.genre;list.append(node('h2',prev))}
+   const row=node('article',''),info=node('div','','track'),tags=node('div','','tags')
+   info.append(node('h3',s.title||'제목 미등록'),node('div',s.artist||'가수 미등록','artist'))
+   const genre=node('span',s.genre,'genre');genre.dataset.g=s.genre;tags.append(genre)
+   if(s.allow){
+     const cmd='!'+s.title+' - '+s.artist
+     const btn=node('button','명령어 복사','copy')
+     btn.title=cmd
+     btn.onclick=async()=>{
+       try{await navigator.clipboard.writeText(cmd);btn.textContent='복사 완료';setTimeout(()=>btn.textContent='명령어 복사',1800)}
+       catch{prompt('명령어 복사',cmd)}
+     }
+     tags.append(btn)
+   }else tags.append(node('span','신청 제외','excluded'))
+   row.append(node('span',String(i+1).padStart(2,'0'),'num'),info,tags)
+   list.append(row)
+ })
+ el('songs').replaceChildren(list)
+}
+el('query').oninput=el('order').onchange=el('allowed').onchange=render
+el('reset').onclick=()=>{active='전체';el('query').value='';el('allowed').checked=false;render()}
+render()
+</script>
+</body></html>
